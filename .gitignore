@@ -1,3 +1,39 @@
+
+# ---- Django ----
+# Entorno virtual
 venv/
-.idea/
-__pycache__
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+# Base de datos local
+db.sqlite3
+# Variables de entorno
+.env
+
+# Archivos de migración (opcional ignorar si no quieres subirlos)
+# Si quieres mantener migraciones, comenta la siguiente línea
+# tasks/migrations/
+
+# ---- React ----
+# Dependencias
+node_modules/
+# Archivos de build
+dist/
+build/
+# Variables de entorno
+client/.env*
+# Cache de Vite
+.vite/
+
+# ---- Otros ----
+# Logs
+*.log
+# Archivos temporales
+*.tmp
+*.swp
+*.swo
+# Archivos del sistema
+.DS_Store
+Thumbs.db

@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { createTask, deleteTask, updateTask, getTask } from '../api/tasks.api';
 import { useNavigate, useParams } from 'react-router-dom';
 import {toast} from 'react-hot-toast';
+import { Link } from "react-router-dom"
+import '../styles/TaskForm.css';
 
 export function TaskFormPage(){
 
@@ -51,15 +53,18 @@ export function TaskFormPage(){
      
     return(
         <div className='max-w-xl mx-auto'>
+            <Link to="/tasks">
+                <h1 className="font-bold text-3xl mb-4">Task App</h1>
+            </Link>
             <form onSubmit={onSubmit}>
                 <input type="text" placeholder="title"
                     {...register("title", {required:true})}
-                    className="bg-zinc-700 p-3 rounded-lg block w-full mb-3"
+                    className="task-input bg-blue-400 p-3 rounded-lg block w-full mb-3"
                 />
                 {errors.title && <span>el campo titulo es requerido</span>}
                 <textarea rows="3" placeholder="Description"
                     {...register("description", {required:true})}
-                    className="bg-zinc-700 p-3 rounded-lg block w-full mb-3"
+                    className="task-textarea bg-blue-400 p-3 rounded-lg block w-full mb-3"
                 ></textarea>
                 {errors.description && <span>el campo descripcion es requerido</span>}
                 <button

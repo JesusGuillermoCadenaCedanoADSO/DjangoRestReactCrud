@@ -16,8 +16,30 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from tasks.views import CreateUserView, CurrentUserView, MyTokenObtainPairView
+from rest_framework_simplejwt.views import TokenRefreshView
+from django.http import JsonResponse
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+
+def api_root(request):
+    return JsonResponse({"message": "Backend funcionando correctamente"})
 
 urlpatterns = [
+    path("", api_root),  # Evita redirigir a localhost en producción
     path('admin/', admin.site.urls),
-    path('tasks/', include('tasks.urls'))
+
+    # Rutas de autenticación
+    path("api/v1/user/register/", CreateUserView.as_view(), name="register"),
+    path("api/v1/token/", MyTokenObtainPairView.as_view(), name="get_token"),
+    path("api/v1/token/refresh/", TokenRefreshView.as_view(), name="refresh"),
+
+    #path('tasks/', include('tasks.urls')),
+    path('api/v1/', include('tasks.urls')),
+    # Endpoint para obtener información del usuario autenticado
+    path('api/v1/user/me/', CurrentUserView.as_view(), name='current_user'),
+    # Schema en formato JSON
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    # Interfaz Swagger
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui')
+
 ]

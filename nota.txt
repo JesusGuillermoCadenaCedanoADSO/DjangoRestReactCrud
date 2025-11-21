@@ -33,3 +33,5 @@ PS E:\pythonProject_django_crud_react\client>npm i react-router-dom react-hot-to
  (venv) PS E:\pythonProject_django_crud_react\client>npm install -D tailwindcss postcss autoprefixer
 
  (venv) PS E:\pythonProject_django_crud_react\client>npx tailwindcss init -p
+
+con el comando npm install se instalan las dependencias del frontend que están almacenadas en el archivo package.json

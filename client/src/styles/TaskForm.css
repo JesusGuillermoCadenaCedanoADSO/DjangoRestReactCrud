@@ -1,0 +1,11 @@
+/* Estilos personalizados para el formulario de tareas */
+.task-input::placeholder,
+.task-textarea::placeholder {
+  color: #1f2937; /* Gris oscuro para contraste con bg-blue-400 */
+  opacity: 1;
+}
+
+.task-input,
+.task-textarea {
+  font-weight: 500;
+}
